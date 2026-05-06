@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Dia das Mães</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background: linear-gradient(#ffc0cb, #ff69b4);
+  color: white;
+  overflow-x: hidden;
+}
+
+h1 { margin-top: 40px; }
+
+/* ✨ brilho texto */
+@keyframes brilhoTexto {
+  0%, 100% { text-shadow: 0 0 5px #fff; }
+  50% { text-shadow: 0 0 15px #fff, 0 0 25px #ff1493; }
+}
+
+h1, p, .frases p, .card {
+  animation: brilhoTexto 2s infinite;
+}
+
+p {
+  font-size: 18px;
+  padding: 0 20px;
+}
+
+/* frases */
+.frases p {
+  background: rgba(255,255,255,0.2);
+  margin: 10px auto;
+  padding: 10px;
+  border-radius: 15px;
+  max-width: 500px;
+}
+
+/* 🎁 PRESENTE */
+.presente {
+  width: 120px;
+  height: 120px;
+  background: #ff1493;
+  margin: 30px auto;
+  position: relative;
+  cursor: pointer;
+  border-radius: 10px;
+  transition: transform 0.4s;
+}
+
+.presente:hover {
+  transform: scale(1.1);
+}
+
+.fita {
+  position: absolute;
+  width: 100%;
+  height: 20px;
+  background: white;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.fita::after {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 100%;
+  background: white;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.presente.aberto {
+  transform: scale(0);
+}
+
+/* envelope */
+.envelope {
+  display: none;
+  position: relative;
+  width: 250px;
+  height: 150px;
+  margin: 30px auto;
+  background: #fff;
+  border-radius: 10px;
+  cursor: pointer;
+  perspective: 1000px;
+}
+
+.flap {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #ff1493;
+  clip-path: polygon(0 0, 100% 0, 50% 60%);
+  transform-origin: top;
+  transition: transform 0.6s;
+}
+
+.card {
+  position: absolute;
+  width: 90%;
+  height: 120%;
+  background: white;
+  top: 10px;
+  left: 5%;
+  border-radius: 10px;
+  padding: 10px;
+  color: #ff1493;
+  transform: translateY(100%);
+  transition: transform 0.6s;
+}
+
+.envelope.open .flap {
+  transform: rotateX(180deg);
+}
+
+.envelope.open .card {
+  transform: translateY(-10%);
+}
+
+/* 💖 corações */
+.heart {
+  position: fixed;
+  bottom: -10px;
+  font-size: 20px;
+  animation: subir 5s linear infinite;
+}
+
+@keyframes subir {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-100vh); opacity: 0; }
+}
+
+/* ✨ glitter */
+.glitter {
+  position: fixed;
+  top: -10px;
+  width: 6px;
+  height: 6px;
+  background: white;
+  border-radius: 50%;
+  animation: cair 4s linear forwards;
+}
+
+@keyframes cair {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(100vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Feliz Dia das Mães, Alaize! 💖</h1>
+
+<p>
+Mãe, eu te amo tanto que nem sei explicar.<br>
+Sem você, eu não saberia o que fazer. 💕
+</p>
+
+<p><strong>Com amor, Cadu 💖</strong></p>
+
+<div class="frases">
+  <p>Você é meu porto seguro em todos os momentos da minha vida.</p>
+  <p>Seu amor é a força que me faz continuar todos os dias.</p>
+  <p>Você é meu exemplo, minha inspiração e meu maior orgulho.</p>
+  <p>Seu abraço é o lugar onde tudo fica bem.</p>
+  <p>Eu tenho muita sorte de ter você como mãe.</p>
+</div>
+
+<!-- 🎁 PRESENTE -->
+<div class="presente" id="presente" onclick="abrirPresente()">
+  <div class="fita"></div>
+</div>
+
+<!-- 💌 ENVELOPE -->
+<div class="envelope" id="envelope">
+  <div class="flap"></div>
+  <div class="card">
+    💖 Mãe, você é meu anjo na Terra.<br><br>
+    Obrigado por tudo que você faz por mim todos os dias.<br>
+    Eu te amo mais do que palavras conseguem dizer! 💕<br><br>
+    — Cadu
+  </div>
+</div>
+
+<script>
+function abrirPresente() {
+  document.getElementById("presente").classList.add("aberto");
+
+  setTimeout(() => {
+    document.getElementById("envelope").style.display = "block";
+  }, 400);
+}
+
+document.getElementById("envelope").onclick = function() {
+  this.classList.toggle("open");
+}
+
+/* corações */
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💗";
+  heart.style.left = Math.random() * 100 + "vw";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 5000);
+}, 800);
+
+/* glitter */
+setInterval(() => {
+  const g = document.createElement("div");
+  g.className = "glitter";
+  g.style.left = Math.random() * 100 + "vw";
+  document.body.appendChild(g);
+  setTimeout(() => g.remove(), 4000);
+}, 150);
+</script>
+
+</body>
+</html>
